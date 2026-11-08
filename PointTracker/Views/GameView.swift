@@ -26,25 +26,6 @@ struct GameView: View {
     var body: some View {
         List {
             Section {
-                HStack {
-                    VStack(alignment: .leading) {
-                        Text("Round \(game.currentRound)").font(.headline)
-                        if game.isActive {
-                            Text("Tap players to add scores").font(.caption).foregroundStyle(.secondary)
-                        }
-                        Text(game.winCondition == .highScore ? "Highest score wins" : "Lowest score wins").font(.caption).foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    if game.isActive {
-                        Button {
-                            showingNextRoundConfirmation = true
-                        } label: {
-                            Label("Next Round", systemImage: "arrow.right.circle.fill").font(.subheadline)
-                        }.buttonStyle(.bordered)
-                    }
-                }
-            }
-            Section {
                 ForEach(sortedPlayers) {player in
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
@@ -122,15 +103,34 @@ struct GameView: View {
                     Text("Swipe left on a player to remove them from the game").font(.caption).foregroundStyle(.secondary)
                 }
             }
+            Section {
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text("Round \(game.currentRound)").font(.headline)
+                        if game.isActive {
+                            Text("Tap players to add scores").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Text(game.winCondition == .highScore ? "Highest score wins" : "Lowest score wins").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if game.isActive {
+                        Button {
+                            showingNextRoundConfirmation = true
+                        } label: {
+                            Label("Next Round", systemImage: "arrow.right.circle.fill").font(.subheadline)
+                        }.buttonStyle(.bordered)
+                    }
+                }
+            }
         }.navigationTitle(game.name).navigationBarTitleDisplayMode(.inline).toolbar {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .bottomBar) {
                 Button {
                     showingRoundHistory = true
                 } label: {
                     Label("History", systemImage: "clock")
                 }
             }
-            ToolbarItem(placement: .secondaryAction) {
+            ToolbarItem(placement: .bottomBar) {
                 Menu {
                     if game.isActive {
                         Button {
