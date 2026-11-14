@@ -35,7 +35,7 @@ struct ContentView: View {
                     ContentUnavailableView("No Games Yet",systemImage: "suit.heart.fill", description: Text("Tap + to start tracking a new game"))
                 }
             }.navigationTitle("Card Games").toolbar {
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItem(placement: .bottomBar) {
                     Button {
                         showingNewGame = true
                     } label: {

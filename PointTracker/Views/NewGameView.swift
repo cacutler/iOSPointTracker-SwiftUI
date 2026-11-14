@@ -45,12 +45,12 @@ struct NewGameView: View {
                     }
                 }
             }.navigationTitle("New Game").navigationBarTitleDisplayMode(.inline).toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+                ToolbarItem(placement: .bottomBar) {
                     Button("Cancel") {
                         dismiss()
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) {
+                ToolbarItem(placement: .bottomBar) {
                     Button("Start") {
                         createGame()
                     }.disabled(!isValid)

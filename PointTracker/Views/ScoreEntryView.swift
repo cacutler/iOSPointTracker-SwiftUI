@@ -47,12 +47,12 @@ struct ScoreEntryView: View {
                 }
                 Spacer()
             }.padding().navigationTitle("Add Points").navigationBarTitleDisplayMode(.inline).toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+                ToolbarItem(placement: .bottomBar) {
                     Button("Cancel") {
                         dismiss()
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) {
+                ToolbarItem(placement: .bottomBar) {
                     Button("Add") {
                         isFocused = false// Dismiss keyboard first
                         addPoints()

@@ -31,7 +31,7 @@ struct RoundHistoryView: View {
                     }
                 }
             }.navigationTitle("Round History").navigationBarTitleDisplayMode(.inline).toolbar {
-                ToolbarItem(placement: .confirmationAction) {
+                ToolbarItem(placement: .bottomBar) {
                     Button("Done") {
                         dismiss()
                     }
