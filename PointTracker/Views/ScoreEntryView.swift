@@ -46,29 +46,18 @@ struct ScoreEntryView: View {
                     }.buttonStyle(.bordered)
                 }
                 Spacer()
-            }.padding().navigationTitle("Add Points").navigationBarTitleDisplayMode(.inline).toolbar {
-                ToolbarItem(placement: .bottomBar) {
+            }.padding().safeAreaInset(edge: .bottom) {
+                HStack {
                     Button("Cancel") {
                         dismiss()
                     }
-                }
-                ToolbarItem(placement: .bottomBar) {
+                    Spacer()
                     Button("Add") {
-                        isFocused = false// Dismiss keyboard first
+                        isFocused = false
                         addPoints()
-                    }.disabled(points.isEmpty)
-                }
-                ToolbarItem(placement: .keyboard) {
-                    HStack {
-                        Spacer()
-                        Button("Done") {
-                            isFocused = false
-                        }
-                    }
-                }
-            }.onAppear {
-                isFocused = true
-            }
+                    }.buttonStyle(.borderedProminent).disabled(points.isEmpty)
+                }.padding().background(.bar)
+            }.navigationTitle("Add Points").navigationBarTitleDisplayMode(.inline)
         }.presentationDragIndicator(.visible)
     }
     private func addQuickPoints(_ value: Int) {
