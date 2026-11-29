@@ -15,8 +15,8 @@ struct ScoreEntryView: View {
             VStack(spacing: 20) {
                 Text(player.name).font(.headline)
                 Text("Round \(currentRound)").font(.subheadline).foregroundStyle(.secondary)
-                VStack(spacing: 12) {// Points input section with clearer toggle
-                    Picker("Point Type", selection: $isNegative) {// between positive and negative
+                VStack(spacing: 12) {  // Points input section with clearer toggle
+                    Picker("Point Type", selection: $isNegative) {  // between positive and negative
                         Text("Add Points").tag(false)
                         Text("Subtract Points").tag(true)
                     }.pickerStyle(.segmented).padding(.horizontal)
@@ -28,7 +28,7 @@ struct ScoreEntryView: View {
                 VStack(spacing: 12) {
                     Text("Quick Add").font(.caption).foregroundStyle(.secondary)
                     HStack(spacing: 12) {
-                        ForEach([1, 5, 10, 25, 50], id: \.self) {value in
+                        ForEach([1, 5, 10, 25, 50], id: \.self) { value in
                             Button("\(isNegative ? "-" : "+")\(value)") {
                                 addQuickPoints(isNegative ? -value : value)
                             }.buttonStyle(.bordered).tint(isNegative ? .red : .blue)
@@ -45,27 +45,32 @@ struct ScoreEntryView: View {
                         Label("Undo Last (\(lastEntry.points > 0 ? "+" : "")\(lastEntry.points))", systemImage: "arrow.uturn.backward")
                     }.buttonStyle(.bordered)
                 }
+                // Add button lives in the layout, so it never depends on the keyboard toolbar
+                Button {
+                    isFocused = false
+                    addPoints()
+                } label: {
+                    Text("Add \(isNegative ? "-" : "+")\(points)")
+                        .frame(maxWidth: .infinity)
+                }.buttonStyle(.borderedProminent).controlSize(.large).tint(isNegative ? .red : .blue).disabled(points.isEmpty).padding(.horizontal)
                 Spacer()
-            }.padding().safeAreaInset(edge: .bottom) {
-                HStack {
+            }.padding().navigationTitle("Add Points").navigationBarTitleDisplayMode(.inline).toolbar {
+                ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
                         dismiss()
                     }
-                    Spacer()
-                    Button("Add") {
-                        isFocused = false
-                        addPoints()
-                    }.buttonStyle(.borderedProminent).disabled(points.isEmpty)
-                }.padding().background(.bar)
-            }.navigationTitle("Add Points").navigationBarTitleDisplayMode(.inline)
-        }.presentationDragIndicator(.visible)
+                }
+            }.onAppear {
+                isFocused = true
+            }
+        }
     }
     private func addQuickPoints(_ value: Int) {
         player.addPoints(value, round: currentRound)
         dismiss()
     }
     private func addPoints() {
-        guard let value = Int(points) else {return}
+        guard let value = Int(points) else { return }
         let finalValue = isNegative ? -value : value
         player.addPoints(finalValue, round: currentRound)
         dismiss()
